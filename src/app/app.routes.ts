@@ -11,7 +11,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    canActivate: [activeGuard],
+    // canActivate: [activeGuard],
     loadComponent: () => import('./layout/admin-layout/admin-layout').then((c) => c.AdminLayout),
     children: AdminRoutes,
   },

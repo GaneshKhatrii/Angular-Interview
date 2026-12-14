@@ -5,5 +5,5 @@ import { Environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class EmployeeService {
-  baseUrl = Environment.domain + 'employees';
+  baseUrl = Environment.apiUrl + 'employees';
 }

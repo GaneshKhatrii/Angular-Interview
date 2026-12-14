@@ -1,0 +1,23 @@
+.card {
+  background-color: red;
+  padding: 25px;
+  color: white;
+}
+.card-header {
+  font-weight: bold;
+  font-size: 100px;
+  color: green;
+}
+
+.card-body {
+  color: yellow;
+}
+.card-footer {
+  color: brown;
+  background-color: red;
+  font-size: 30px;
+  button {
+    color: yellow !important;
+    padding: 20px;
+  }
+}

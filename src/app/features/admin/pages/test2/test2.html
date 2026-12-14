@@ -1,0 +1,35 @@
+<form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+  <div>
+    <input type="text" placeholder="userName" formControlName="userName" />
+    @if (showErrors('userName')) {
+      <p>{{ showErrors('userName') }}</p>
+    }
+  </div>
+  <div>
+    <input type="text" placeholder="mobileNumber" formControlName="mobileNumber" />
+    @if (showErrors('mobileNumber')) {
+      <p>{{ showErrors('mobileNumber') }}</p>
+    }
+  </div>
+  <div>
+    <input type="text" placeholder="email" formControlName="email" />
+    @if (showErrors('email')) {
+      <p>{{ showErrors('email') }}</p>
+    }
+  </div>
+  <div>
+    <input type="text" placeholder="password" formControlName="password" />
+    @if (showErrors('password')) {
+      <p>{{ showErrors('password') }}</p>
+    }
+  </div>
+
+  <div>
+    <input type="text" placeholder="confirmPassword" formControlName="confirmPassword" />
+    @if (showErrors('confirmPassword')) {
+      <p>{{ showErrors('confirmPassword') }}</p>
+    }
+  </div>
+
+  <button>Register</button>
+</form>

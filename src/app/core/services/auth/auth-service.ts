@@ -13,7 +13,7 @@ import { ApiResponse } from '../../models/common/commonModels';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  baseUrl = Environment.domain + '/auth';
+  baseUrl = Environment.apiUrl + '/auth';
 
   onRegister(userObj: IUserRegisterRequest) {
     const formData = new FormData();
@@ -31,6 +31,7 @@ export class AuthService {
     formData.append('CompanyStamp', userObj.CompanyStamp);
     return this.http.post<ApiResponse<string>>(`${this.baseUrl}/register`, formData);
   }
+
   onLogin(userObj: IUserLoginRequest) {
     return this.http.post<ApiResponse<IUserLoginResponse>>(`${this.baseUrl}/login`, userObj);
   }

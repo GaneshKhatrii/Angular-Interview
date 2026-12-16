@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -40,13 +40,21 @@ export class Register implements OnInit {
         CompanyFullAddress: ['', [Validators.required]],
         CompanyWebsiteLink: ['', [Validators.required]],
         CorporateIdentificationNo: ['', [Validators.required]],
-        CompanyLogo: [''],
-        CompanyStamp: [''],
+        CompanyLogo: ['', [Validators.required]],
+        CompanyStamp: ['', [Validators.required]],
       },
       {
         validators: passwordMatchValidator,
       },
     );
+  }
+
+  onFileSelected(event: Event, controlName: string) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.registerForm.get(controlName)?.setValue(file);
+    this.registerForm.get(controlName)?.markAsTouched();
+    this.registerForm.get(controlName)?.updateValueAndValidity();
   }
 
   onRegister(): void {

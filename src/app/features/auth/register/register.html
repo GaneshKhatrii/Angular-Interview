@@ -94,22 +94,32 @@
       </mat-form-field>
     </div>
     <div>
-      <mat-form-field appearance="outline">
+      <!-- <mat-form-field appearance="outline">
         <mat-label>Company Logo</mat-label>
         <input formControlName="CompanyLogo" matInput type="text" />
         @if (showError('CompanyLogo')) {
           <mat-error>{{ showError('CompanyLogo') }}</mat-error>
         }
-      </mat-form-field>
+      </mat-form-field> -->
+      <label>Company Logo</label>
+      <div>
+        <input (change)="onFileSelected($event, 'CompanyLogo')" type="file" />
+        <p>{{ showError('CompanyLogo') }}</p>
+      </div>
     </div>
     <div>
-      <mat-form-field appearance="outline">
+      <!-- <mat-form-field appearance="outline">
         <mat-label>Company Stamp</mat-label>
         <input formControlName="CompanyStamp" matInput type="text" />
         @if (showError('CompanyStamp')) {
           <mat-error>{{ showError('CompanyStamp') }}</mat-error>
         }
-      </mat-form-field>
+      </mat-form-field> -->
+      <label>Company Stamp</label>
+      <div>
+        <input (change)="onFileSelected($event, 'CompanyStamp')" type="file" />
+        <p>{{ showError('CompanyStamp') }}</p>
+      </div>
     </div>
     <div>
       <button class="btn btn-primary mt-3">Register</button>

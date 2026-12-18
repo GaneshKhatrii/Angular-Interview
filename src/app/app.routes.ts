@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AuthRoutes } from './features/auth/auth-routes';
 import { AdminRoutes } from './features/admin/admin-routes';
 import { activeGuard } from './core/guards/active-guard';
+import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
   {
@@ -11,7 +12,8 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    // canActivate: [activeGuard],
+    canActivate: [activeGuard, roleGuard],
+    data: { role: 'admin' },
     loadComponent: () => import('./layout/admin-layout/admin-layout').then((c) => c.AdminLayout),
     children: AdminRoutes,
   },

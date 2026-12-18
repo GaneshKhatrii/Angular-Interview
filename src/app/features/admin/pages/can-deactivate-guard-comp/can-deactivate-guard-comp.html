@@ -1,0 +1,5 @@
+<button routerLink="/dashboard">Back</button>
+<form [formGroup]="employeeForm" (ngSubmit)="submit()">
+  <input type="text" formControlName="empName" />
+  <button>Submit</button>
+</form>

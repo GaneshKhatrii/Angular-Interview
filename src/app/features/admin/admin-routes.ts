@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { canDeactivateGuard } from '../../core/guards/can-deactivate-guard';
 
 export const AdminRoutes: Routes = [
   {
@@ -24,6 +25,14 @@ export const AdminRoutes: Routes = [
       {
         path: 'test3',
         loadComponent: () => import('./pages/test3/test3').then((c) => c.Test3),
+      },
+      {
+        path: 'canDeactivateGuard',
+        canDeactivate: [canDeactivateGuard],
+        loadComponent: () =>
+          import('./pages/can-deactivate-guard-comp/can-deactivate-guard-comp').then(
+            (c) => c.CanDeactivateGuardComp,
+          ),
       },
     ],
   },
